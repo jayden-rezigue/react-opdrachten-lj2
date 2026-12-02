@@ -1,4 +1,6 @@
+import data from "../Data";
 import Movie from "./Movie";
+import { useState } from "react";
 
 const  MovieList= () => {
     return ( 
