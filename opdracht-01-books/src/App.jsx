@@ -1,19 +1,24 @@
 import "./App.css";
-import BookList from "./components/BookList";
-import Header from "./components/Header";
-import Layout from "./components/layout";
+
+import { BrowserRouter, Route, Routes } from "react-router";
+import Home from "./Pages/Home";
+import About from "./Pages/About";
+import NoPage from "./Pages/NoPage";
+import Navigation from "./Pages/Navigation";
+import Contact from "./Pages/Contact";
 
 function App() {
-
   return (
-    <>
-    
-      <Layout>
-        <Header />
-        <h1>Amazon Best Sellers</h1>
-        <BookList />
-      </Layout>
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Navigation />}>
+          <Route index element={<Home />} />
+          <Route path="about" element={<About />} />
+          <Route path="contact" element={<Contact />} />
+          <Route path="*" element={<NoPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 
